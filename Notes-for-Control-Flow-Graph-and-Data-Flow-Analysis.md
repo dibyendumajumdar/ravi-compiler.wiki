@@ -41,3 +41,39 @@ struct basic_block {
 };
 ```
 
+In our case the CFG info is stored separately. Each basic block has a corresponding node in the graph.
+
+```
+struct node {
+	nodeId_t index; /* the id of the basic_block */
+	struct edge_list pred;
+	struct edge_list succ;
+};
+```
+
+In MIR the edge type is as below:
+
+```
+struct edge {
+  bb_t src, dst;
+  DLIST_LINK (in_edge_t) in_link;
+  DLIST_LINK (out_edge_t) out_link;
+  unsigned char back_edge_p;
+  unsigned char skipped_p; /* used for CCP */
+};
+```
+
+* It has pointers to basic blocks, source and dest. 
+* Link fields are I think for the linked list in the basic block's in and out edges list.
+
+We do not have an edge structure as yet.
+In our case the list of edges is stored in an array as shown below.
+
+```
+struct edge_list {
+	unsigned count : 16; /* in use */
+	unsigned allocated : 16; /* tracks allocated size of nodes */
+	nodeId_t *nodes;
+};
+```
+
