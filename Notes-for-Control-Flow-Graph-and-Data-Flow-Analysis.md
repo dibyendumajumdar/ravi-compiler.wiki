@@ -46,8 +46,10 @@ In our case the CFG info is stored separately. Each basic block has a correspond
 ```
 struct node {
 	nodeId_t index; /* the id of the basic_block */
-	struct edge_list pred;
-	struct edge_list succ;
+	uint32_t pre; /* preorder */
+	uint32_t rpost; /* reverse postorder? */
+	struct edge_list in_edges; /* in_edges come from predecessor nodes */
+	struct edge_list out_edges; /* out_edges lead to successor nodes */
 };
 ```
 
@@ -70,10 +72,16 @@ We do not have an edge structure as yet.
 In our case the list of edges is stored in an array as shown below.
 
 ```
-struct edge_list {
-	unsigned count : 16; /* in use */
-	unsigned allocated : 16; /* tracks allocated size of nodes */
-	nodeId_t *nodes;
+enum {
+	EDGE_TYPE_UNCLASSIFIED = 0,
+	EDGE_TYPE_TREE = 1,
+	EDGE_TYPE_BACKWARD = 2,
+	EDGE_TYPE_FORWARD = 4,
+	EDGE_TYPE_CROSS = 8
+};
+struct edge {
+	nodeId_t to_index; /* destination edge */
+	unsigned char edge_type;
 };
 ```
 
