@@ -173,7 +173,8 @@ static void finish_data_flow (gen_ctx_t gen_ctx) {
 }
 ```
 
-The `rpost` field in basic nock is computed as below:
+The `rpost` field in basic nock is computed as below.
+This appears to be based on algorithm 3.2 Basic Depth-First Search Algorithm in Building an Optimizing Compiler.
 
 ```
 static void DFS (bb_t bb, size_t *pre, size_t *rpost) {
