@@ -171,4 +171,28 @@ static void finish_data_flow (gen_ctx_t gen_ctx) {
   free (gen_ctx->data_flow_ctx);
   gen_ctx->data_flow_ctx = NULL;
 }
-``
+```
+
+The `rpost` field in basic nock is computed as below:
+
+```
+static void DFS (bb_t bb, size_t *pre, size_t *rpost) {
+  edge_t e;
+
+  bb->pre = (*pre)++;
+  for (e = DLIST_HEAD (out_edge_t, bb->out_edges); e != NULL; e = DLIST_NEXT (out_edge_t, e))
+    if (e->dst->pre == 0)
+      DFS (e->dst, pre, rpost);
+    else if (e->dst->rpost == 0)
+      e->back_edge_p = TRUE;
+  bb->rpost = (*rpost)--;
+}
+
+static void enumerate_bbs (gen_ctx_t gen_ctx) {
+  size_t pre, rpost;
+
+  pre = 1;
+  rpost = DLIST_LENGTH (bb_t, curr_cfg->bbs);
+  DFS (DLIST_HEAD (bb_t, curr_cfg->bbs), &pre, &rpost);
+}
+```
