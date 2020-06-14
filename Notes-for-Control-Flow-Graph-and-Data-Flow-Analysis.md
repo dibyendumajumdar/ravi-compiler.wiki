@@ -89,6 +89,12 @@ struct edge_list {
 MIR code is below:
 
 ```
+static int rpost_cmp (const void *a1, const void *a2) {
+  return (*(const struct bb **) a1)->rpost - (*(const struct bb **) a2)->rpost;
+}
+
+static int post_cmp (const void *a1, const void *a2) { return -rpost_cmp (a1, a2); }
+
 DEF_VARR (bb_t);
 
 struct data_flow_ctx {
