@@ -19,3 +19,7 @@ Maybe at AST level.
 Duplicate the body of the function to the call-site.
 Assign args.
 Assign return values.
+
+## Pre-requisites
+
+Variables and blocks must still make sense after the inlining.
