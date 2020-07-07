@@ -9,3 +9,7 @@ Lua functions return multiple values. The caller has to decide how many values t
 3. In all other cases the function return values are truncated to 1 result.
 
 So when parsing we can by default set number of results to 1, but extend it for cases 1 and 2.
+
+## TO CHECK
+
+If a function call is surrounded by parens then it truncates result to 1 value.
