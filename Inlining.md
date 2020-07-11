@@ -9,7 +9,7 @@ Total number of locals must be inside a range
 We need to be able to establish that the function cannot be replaced.
 So it must not be a global. 
 It needs to be a local function in the same chunk.
-It also cannot have escaped (i.e. referenced as up-value).
+We also need to ensure that the up-value representing the function has no updates - i.e. up-value / and local are both never re-assigned 
 
 TODO so what do we know at a call-site?
 
