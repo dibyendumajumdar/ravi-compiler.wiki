@@ -44,12 +44,14 @@ struct basic_block {
 In our case the CFG info is stored separately. Each basic block has a corresponding node in the graph.
 
 ```
+/* A node in the graph. For each node we maintain a list of predecessor nodes and successor nodes.
+ */
 struct node {
-	nodeId_t index; /* the id of the basic_block */
-	uint32_t pre; /* preorder */
-	uint32_t rpost; /* reverse postorder? */
-	struct edge_list in_edges; /* in_edges come from predecessor nodes */
-	struct edge_list out_edges; /* out_edges lead to successor nodes */
+	nodeId_t index;		/* the id of the basic_block */
+	uint32_t pre;		/* preorder */
+	uint32_t rpost;		/* reverse postorder */
+	struct node_list preds; /* predecessor nodes */
+	struct node_list succs; /* successor nodes */
 };
 ```
 
@@ -69,7 +71,8 @@ struct edge {
 * Link fields are I think for the linked list in the basic block's in and out edges list.
 
 We do not have an edge structure as yet.
-In our case the list of edges is stored in an array as shown below.
+Instead we store the node ids in a `node_list` which is simply a dynamic array.
+Each `node_link` looks like this:
 
 ```
 enum {
@@ -79,12 +82,13 @@ enum {
 	EDGE_TYPE_FORWARD = 4,
 	EDGE_TYPE_CROSS = 8
 };
-struct edge {
-	nodeId_t to_index; /* destination edge */
+struct node_link {
+	nodeId_t node_index;
 	unsigned char edge_type;
 };
 ```
 
-
+For predecessor nodes the `node_index` is the id of the predecessor node.
+For successor nodes the `node_index` is the id of the successor node.
 
 
