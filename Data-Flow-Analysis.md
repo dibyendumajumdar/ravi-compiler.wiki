@@ -1,5 +1,11 @@
 # Data Flow Analysis
 
+## Design
+
+* We have a reusable framework for the solver that is based on the implementation in MIR (details below). This is in [dataflow_framework.c](https://github.com/dibyendumajumdar/ravi-compiler/blob/master/src/dataflow_framework.c)
+
+## Useful links
+
 * Useful video [Foundations of Data Flow Analysis](https://youtu.be/fWoc2bZZ59A)
 
 ## MIR implementation
