@@ -1,3 +1,9 @@
+# Dominance Algorithms
+
+## Design
+
+* We implement the algorithm described in the paper [A Simple, Fast Dominance Algorithm](https://www.cs.rice.edu/~keith/EMBED/dom.pdf). Implementation is in [dominator.c](https://github.com/dibyendumajumdar/ravi-compiler/blob/master/src/dominator.c).
+
 ### Implementing Dominance Algorithm
 
 * The paper [A Simple, Fast Dominance Algorithm](https://www.cs.rice.edu/~keith/EMBED/dom.pdf) is implemented in [QBE](https://c9x.me/git/qbe.git/tree/cfg.c). 
