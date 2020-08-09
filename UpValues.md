@@ -37,3 +37,7 @@ there is no explicit close op, the JMP instruction takes care of it) to close al
 upvalues up to this level, at the end of the block.
 
 
+
+# Links
+
+* [Lua Closure Walkthough](https://jbush001.github.io/2017/01/12/lua-closure-walkthrough.html)
