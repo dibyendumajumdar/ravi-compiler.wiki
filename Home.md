@@ -7,7 +7,7 @@
 * [Closures and Up-Values](https://github.com/dibyendumajumdar/ravi-compiler/wiki/UpValues)
 * [Linear Intermediate Representation IR](https://github.com/dibyendumajumdar/ravi-compiler/blob/master/docs/linear-ir.md)
 
-## Optimzation
+## Optimization
 
 * [Inlining](https://github.com/dibyendumajumdar/ravi-compiler/wiki/Inlining)
 * [Stack Allocation](https://github.com/dibyendumajumdar/ravi-compiler/wiki/Stack-Allocation)
