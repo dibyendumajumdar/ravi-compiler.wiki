@@ -36,7 +36,15 @@ block that contains variables that escape, a "close" operation must be emitted (
 there is no explicit close op, the JMP instruction takes care of it) to close all
 upvalues up to this level, at the end of the block.
 
+## Implementation
 
+The instructioon `op_close` is emitted to close up-values in following scenarios:
+
+* block scope ended
+* there was a goto or break statement 
+
+We only emit `op_close` if the block has variables that escaped.
+See commit [issue #31](https://github.com/dibyendumajumdar/ravi-compiler/commit/161d5ead64f75d5a4a17f2a57c0fd7b28ccd9355).
 
 # Links
 
