@@ -30,7 +30,7 @@ For instance
 When Lua instantiates `f2` it will traverse exactly three upvalues before realizing
 that `a` has no upvalue yet: `f1`, `d`, and `b` in that order.
 
-When a variable goes out of scope, its corresponding update (if there is one) must
+When a variable goes out of scope, its corresponding upvalue (if there is one) must
 be closed. The list of open upvalues is also used for this task. When compiling a
 block that contains variables that escape, a "close" operation must be emitted (in Ravi
 there is no explicit close op, the JMP instruction takes care of it) to close all
