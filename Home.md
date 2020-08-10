@@ -2,6 +2,6 @@
 
 ## Parsing and IR generation
 
-* [Parser Notes](Parser notes)
+* [Parser Notes](https://github.com/dibyendumajumdar/ravi-compiler/wiki/Parser-notes)
 
 
