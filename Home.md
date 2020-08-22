@@ -13,6 +13,9 @@
 * [Stack Allocation](https://github.com/dibyendumajumdar/ravi-compiler/wiki/Stack-Allocation)
 * [Unreachable Code](https://github.com/dibyendumajumdar/ravi-compiler/wiki/Eliminate-Unreachable-Basic-blocks)
 
+## Code Generation
+* [AOT or JIT](https://github.com/dibyendumajumdar/ravi-compiler/wiki/AOT-Or-JIT)
+
 ## General Compiler Techniques
 * [Control Flow Graph](https://github.com/dibyendumajumdar/ravi-compiler/wiki/Control-Flow-Graph)
 * [Dominator Tree](https://github.com/dibyendumajumdar/ravi-compiler/wiki/Dominance-Algorithm)
