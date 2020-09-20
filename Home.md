@@ -15,6 +15,7 @@
 
 ## Code Generation
 * [AOT or JIT](https://github.com/dibyendumajumdar/ravi-compiler/wiki/AOT-Or-JIT)
+* [Integration with Ravi](https://github.com/dibyendumajumdar/ravi-compiler/wiki/Integration-with-Ravi)
 
 ## General Compiler Techniques
 * [Control Flow Graph](https://github.com/dibyendumajumdar/ravi-compiler/wiki/Control-Flow-Graph)
