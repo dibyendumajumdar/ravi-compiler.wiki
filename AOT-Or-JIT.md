@@ -23,6 +23,11 @@ App appropriate GC marks need to be set.
 
 Not exactly sure how this would work. We want to compile everything and link it - but until it is 'required' we don't to execute the chunk.
 
+Here is one way we could do it.
+
+The generated C code for the Lua chunk, should also include, as an epilogue, code to construct the protos, and the closure object, and this code should be invoked by the open call to construct and push the Lua closure on to the stack.
+
+
 ## Interfacing with Lua without a hard link
 
 This can be done by using a API callback approach. Our compiler api needs to accept a vtable of functions we can use to do things like create Proto objects, or LClosure objects.
