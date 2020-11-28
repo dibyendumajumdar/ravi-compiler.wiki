@@ -20,7 +20,7 @@ The load must push the closure to the Lua stack.
 
 ## AOT mode
 
-The generated C code for the Lua chunk, should also include, as an epilogue, code to construct the protos, and the closure object, and this code should be invoked by the open call to construct and push the Lua closure on to the stack.
+The generated C code for the Lua chunk, should also include, as an epilogue, code to construct the protos, and the closure object, and this code should be invoked by the open call to construct and push the Lua closure on to the stack. This can be done in the same way that lua undump works, except we will not have any bytecodes to load.
 
 TODO we need to ensure that the generated code can be loaded similarly to Lua code.
 
