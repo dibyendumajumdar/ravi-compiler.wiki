@@ -17,3 +17,7 @@ Lua functions return multiple values. The caller has to decide how many values t
 Normally up-values reference local variables in an enclosing function. However `_ENV` is a special case as it doesn't exist as a local variable in any scope and yet we need to create an up-value for it when globals are accessed. We also need to allow for the user defining a local `_ENV` in some scope, which would then override the default `_ENV`.
 
 The special case handling of `_ENV` was addressed in [issue #35](https://github.com/dibyendumajumdar/ravi-compiler/issues/35).
+
+## String concatenation
+
+Lua's string concatenation has an optimization, when facing an expression such as `a .. b .. c` - all three items are pushed onto the stack registers and a single concatenation takes place. The Lua string concat opcode expects the values to be concatenated to be presented in this way.
