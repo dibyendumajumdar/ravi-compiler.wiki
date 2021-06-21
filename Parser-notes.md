@@ -21,3 +21,51 @@ The special case handling of `_ENV` was addressed in [issue #35](https://github.
 ## String concatenation
 
 Lua's string concatenation has an optimization, when facing an expression such as `a .. b .. c` - all three items are pushed onto the stack registers and a single concatenation takes place. The Lua string concat opcode expects the values to be concatenated to be presented in this way.
+
+## generic for statements
+
+The generic `for` statement in Lua has an oddity in that the expression in the `for` statement is expected to return three values:
+
+* An iterator function
+* A state
+* A variable value
+
+The variable value is also expected to be produced by the iterator function and assigned to the first variable in the `for` statement at every iteration.
+
+From Lua 5.3 manual:
+
+The generic for statement works over functions, called iterators. On each iteration, the iterator function is called to produce a new value, stopping when this new value is nil. The generic for loop has the following syntax:
+
+```
+	stat ::= for namelist in explist do block end
+	namelist ::= Name {‘,’ Name}
+```
+
+A for statement like
+
+```
+     for var_1, ···, var_n in explist do block end
+```
+
+is equivalent to the code:
+
+```
+     do
+       local f, s, var = explist
+       while true do
+         local var_1, ···, var_n = f(s, var)
+         if var_1 == nil then break end
+         var = var_1
+         block
+       end
+     end
+```
+
+Note the following:
+
+*   `explist` is evaluated only once. Its results are an iterator function, a state, and an initial value for the first iterator variable.
+*   ` f`, `s`, and `var` are invisible variables. The names are here for explanatory purposes only.
+*    You can use break to exit a for loop.
+*    The loop variables `var_i` are local to the loop; you cannot use their values after the for ends. If you need these values, then assign them to other variables before breaking or exiting the loop.
+
+The trickiness is that the expression list in the `for` statement is not constrained otherwise, so it may be a list of expressions. However we need to ensure that exactly 3 values are produced by the expression list.
