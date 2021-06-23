@@ -72,4 +72,6 @@ Note the following:
 *    You can use break to exit a for loop.
 *    The loop variables `var_i` are local to the loop; you cannot use their values after the for ends. If you need these values, then assign them to other variables before breaking or exiting the loop.
 
-The trickiness is that the expression list in the `for` statement is not constrained otherwise, so it may be a list of expressions. However we need to ensure that exactly 3 values are produced by the expression list.
+The expression list in the `for` statement must be treated as an assignment statement with 3 variables.
+
+The call to iterator function must be treated as assignment statement with 2 variables.
