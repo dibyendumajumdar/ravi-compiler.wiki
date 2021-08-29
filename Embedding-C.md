@@ -20,6 +20,14 @@ C [[
       int i;
   } MyStruct;
 ]]
+
+local i: integer = 1
+local j: integer = 2
+local k: integer
+
+C [[
+  k = i+j; // Okay as primitive types
+]]
 ```
 
 
