@@ -61,8 +61,9 @@ local udata: SomeType = getudata()
 C [[
    Ravi_NumberArray *numarray = narray;
    Ravi_StringOrUserData *udataptr = udata;
-
-
+   // C code can cast the udataptr->ptr to appropriate type
+   MyStruct *mystruct = (MyStruct *)udataptr->ptr;
+   // do something with mystruct
 ]]
 ```
 
