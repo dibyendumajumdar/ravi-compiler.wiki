@@ -35,8 +35,8 @@ When accessing userdata, string or primitive integer types, following implicit t
 ```
 // For userdata and string types
 typedef struct {
-   size_t len;
    char *ptr;
+   size_t len;
 } Ravi_StringOrUserData;
 
 // For integer[]
