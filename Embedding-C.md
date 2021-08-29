@@ -16,9 +16,9 @@ A new keyword `C` will be added. It will take a string argument.
 
 ```
 C [[
-   typedef struct MyStruct {
+   typedef struct {
       int i;
-  };
+  } MyStruct;
 ]]
 ```
 
