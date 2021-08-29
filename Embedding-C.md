@@ -30,5 +30,30 @@ C [[
 ]]
 ```
 
+When accessing userdata, string or primitive integer types, following implicit types will be used:
+
+```
+// For userdata and string types
+typedef struct {
+   size_t len;
+   char *ptr;
+} Ravi_StringOrUserData;
+
+// For integer[]
+typedef struct {
+  lua_Integer *data;
+  unsigned int length;
+} Ravi_IntegerArray;
+
+// For number[]  
+typedef struct {
+  lua_Number *data;
+  unsigned int length;
+} Ravi_NumberArray;
+```
+
+
+
+```
 
 
