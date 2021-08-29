@@ -8,4 +8,19 @@ Following features will not be provided:
 
 * Preprocessor
 * Ability to call functions or allocate memory
+* The interaction between Ravi and C will be limited to userdata types and primitive types / primitive arrays and strings. No access to Lua tables.
+
+## Proposed syntax
+
+A new keyword `C` will be added. It will take a string argument.
+
+```
+C [[
+   typedef struct MyStruct {
+      int i;
+  };
+]]
+```
+
+
 
