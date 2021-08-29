@@ -22,4 +22,5 @@
 * [Dominator Tree](https://github.com/dibyendumajumdar/ravi-compiler/wiki/Dominance-Algorithm)
 * [Data Flow Analysis](https://github.com/dibyendumajumdar/ravi-compiler/wiki/Data-Flow-Analysis)
 
-
+## Language Enhancement Proposals
+* [Embedding C](https://github.com/dibyendumajumdar/ravi-compiler/wiki/Embedding-C)
