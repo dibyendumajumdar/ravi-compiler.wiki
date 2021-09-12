@@ -13,7 +13,7 @@ Following features will not be provided:
 
 ## Proposed syntax
 
-A new keyword `C` will be added. It will take a string argument.
+A new keyword `C` will be added. It will take a list of symbols and a string argument.
 
 ```
 C [[
@@ -25,7 +25,7 @@ C [[
 local i: integer = 1
 local j: integer = 2
 
-C [[
+C(i,j) [[
      long long k = i+j; // Okay as primitive types
 ]]
 ```
@@ -58,7 +58,7 @@ Userdata, string or primitive arrays declared in Ravi code will be accessed in t
 local narray: number[] = table.numarray(100)
 local udata: SomeType = getudata()
 
-C [[
+C(udata, narray) [[
    Ravi_NumberArray *numarray = narray;
    Ravi_StringOrUserData *udataptr = udata;
    // C code can cast the udataptr->ptr to appropriate type
