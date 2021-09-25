@@ -13,10 +13,13 @@ Following features will not be provided:
 
 ## Proposed syntax
 
-A new keyword `C` will be added. It will take a list of symbols and a string argument.
+New keywords `C__decl` and `C__unsafe` will be added. 
+
+* `C__decl` will allow C type declarations via  a string argument.
+* `C__unsafe`  will take a list of symbols and a C code in string argument.
 
 ```
-C [[
+C__decl [[
    typedef struct {
       int i;
   } MyStruct;
@@ -25,7 +28,7 @@ C [[
 local i: integer = 1
 local j: integer = 2
 
-C(i,j) [[
+C__unsafe(i,j) [[
      long long k = i+j; // Okay as primitive types
 ]]
 ```
@@ -36,19 +39,19 @@ When accessing userdata, string or primitive integer types, following implicit t
 // For userdata and string types
 typedef struct {
    char *ptr;
-   size_t len;
+   unsigned int len;
 } Ravi_StringOrUserData;
 
 // For integer[]
 typedef struct {
-  lua_Integer *data;
-  unsigned int length;
+  lua_Integer *ptr;
+  unsigned int len;
 } Ravi_IntegerArray;
 
 // For number[]  
 typedef struct {
-  lua_Number *data;
-  unsigned int length;
+  lua_Number *ptr;
+  unsigned int len;
 } Ravi_NumberArray;
 ```
 
@@ -59,10 +62,8 @@ local narray: number[] = table.numarray(100)
 local udata: SomeType = getudata()
 
 C(udata, narray) [[
-   Ravi_NumberArray *numarray = narray;
-   Ravi_StringOrUserData *udataptr = udata;
-   // C code can cast the udataptr->ptr to appropriate type
-   MyStruct *mystruct = (MyStruct *)udataptr->ptr;
+   // C code can cast the udata->ptr to appropriate type
+   MyStruct *mystruct = (MyStruct *)udata->ptr;
    // do something with mystruct
 ]]
 ```
