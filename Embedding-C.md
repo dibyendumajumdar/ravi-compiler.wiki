@@ -61,7 +61,7 @@ Userdata, string or primitive arrays declared in Ravi code will be accessed in t
 local narray: number[] = table.numarray(100)
 local udata: SomeType = getudata()
 
-C(udata, narray) [[
+C__unsafe(udata, narray) [[
    // C code can cast the udata->ptr to appropriate type
    MyStruct *mystruct = (MyStruct *)udata->ptr;
    // do something with mystruct
