@@ -33,7 +33,7 @@ C__unsafe(i,j) [[
 ]]
 ```
 
-When accessing userdata, string or primitive integer types, following implicit types will be used:
+When accessing userdata, string or Ravi array types, following implicit types will be used:
 
 ```
 // For userdata and string types
