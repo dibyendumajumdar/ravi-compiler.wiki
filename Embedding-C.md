@@ -62,11 +62,28 @@ local narray: number[] = table.numarray(100)
 local udata: SomeType = getudata()
 
 C__unsafe(udata, narray) [[
-   // C code can cast the udata->ptr to appropriate type
-   MyStruct *mystruct = (MyStruct *)udata->ptr;
+   // C code can cast the udata.ptr and narray.ptr to appropriate type
+   MyStruct *mystruct = (MyStruct *)udata.ptr;
    // do something with mystruct
 ]]
 ```
+
+Each symbol argument to `C__unsafe` will be made available in the C code.
+Primitive integer or floating point values will have the types `lua_Integer` and `lua_Number` respectively.
+Userdata or string types will be made available as `Ravi_StringOrUserData` structure.
+`integer[]` and `number[]` arrays will be made available as `Ravi_IntegerArray` and `Ravi_NumberArray` respectively.
+
+For `string`, full `userdata`, `integer[]` and `number[]` array types, a `len` attribute will be populated.
+The lightweight `userdata`, the `len` attribute will be set to 0.
+
+## Allocating userdata types (under consideration)
+
+We can also add support for another keyword `C__alloc` to allocate a `userdata` type. A structure type can be provided, along with array size. A restriction will be imposed that the structure contains no pointers; and is fixed size.
+
+## Status
+
+* This feature is under development; see `embedC` branch.
+* I plan to use a customised version of `chibicc` to parse and validate the C code to enforce some of the rules above. 
 
 
 
