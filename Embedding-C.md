@@ -82,8 +82,8 @@ We can also add support for another keyword `C__alloc` to allocate a `userdata` 
 
 ## Status
 
-* This feature is under development; see `embedC` branch.
-* I plan to use a customised version of `chibicc` to parse and validate the C code to enforce some of the rules above. 
+* This feature is under development; initial preview version is now available (12-Oct-2021)
+* A custom version of `chibicc` is used to parse and validate the C code to enforce some of the rules above. 
 
 
 
