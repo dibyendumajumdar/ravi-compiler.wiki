@@ -15,7 +15,7 @@ Following features will not be provided:
 
 New keywords `C__decl`, `C__unsafe`, `C__new` will be added. 
 
-* `C__decl` will allow C type declarations via  a string argument. A restriction is imposed that the structure contains no pointers or unions.
+* `C__decl` will allow C type declarations via  a string argument. A restriction is imposed that the declared types contain no pointers or unions.
 * `C__unsafe`  will take a list of symbols and a C code in string argument. Restriction is imposed that code may not make function calls or attempt to `return` or `goto`.
 * `C__new` will allow a userdata type of given struct type to be created.
 
