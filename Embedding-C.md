@@ -15,9 +15,9 @@ Following features will not be provided:
 
 New keywords `C__decl`, `C__unsafe`, `C__new` will be added. 
 
-* `C__decl` will allow C type declarations via  a string argument. A restriction is imposed that the declared types contain no pointers or unions.
-* `C__unsafe`  will take a list of symbols and a C code in string argument. Restriction is imposed that code may not make function calls or attempt to `return` or `goto`.
-* `C__new` will allow a userdata type of given struct type to be created.
+* `C__decl` allows C type declarations via a string argument. A restriction is imposed that the declared types contain no pointers or unions. All type declarations in a chunk of code are amalgamated in the generated code, hence duplicate declarations are not allowed.
+* `C__unsafe`  takes a list of symbols and a C code in string argument. The restriction is imposed that code may not make function calls or attempt to `return` or `goto`.
+* `C__new` allows a userdata type of given struct type to be created. A size argument is required; the value of `1` means a single element, and larger number means that an array of the type will be allocated.
 
 ```
 C__decl [[
@@ -69,25 +69,25 @@ C__unsafe(udata, narray) [[
 ]]
 ```
 
-Each symbol argument to `C__unsafe` will be made available in the C code.
+Each symbol argument to `C__unsafe` is made available in the C code.
 * Primitive integer or floating point values will have the types `lua_Integer` and `lua_Number` respectively.
 * Userdata or string types will be made available as `Ravi_StringOrUserData` structure.
 * `integer[]` and `number[]` arrays will be made available as `Ravi_IntegerArray` and `Ravi_NumberArray` respectively.
+
+Values assigned to the primitive types are reflected in Ravi code. The other supported types are reference types anyway, however making changes to Lua strings is not permitted (although this is not yet enforced).
 
 For `string`, full `userdata`, `integer[]` and `number[]` array types, a `len` attribute will be populated.
 The lightweight `userdata`, the `len` attribute will be set to 0.
 
 ## Allocating userdata types
 
-We can also add support for another keyword `C__new` to allocate a `userdata` type. A structure type name (must be previously declared using `C__decl`)  can be provided, along with array size. 
+The keyword `C__new` can be used to allocate a `userdata` type. A structure type name (must be previously declared using `C__decl`)  can be provided, along with array size. 
+
+
 
 ## Status
 
 * This feature is under development; initial preview version is now available (12-Oct-2021)
 * A custom version of `chibicc` is used to parse and validate the C code to enforce some of the rules above. 
-
-## Issues
-
-* How to allow data from `userdata` types to be copied to Ravi/Lua world?
 
 
