@@ -2,20 +2,19 @@
 
 Since C is the intermediate language used when generating machine code, we can allow a subset of C as an embedded high performance language.
 
-It does not need to be full blown C as that would be too risky. Instead the goal should be to allow C to write snippets of high performance code.
+It does not need to be full blown C as that would be too risky. Instead the goal is to allow C to write snippets of high performance code.
 
-Following features will not be provided:
+Following features will **not** be provided:
 
 * Preprocessor
-* Ability to call functions or allocate memory
-* The interaction between Ravi and C will be limited to userdata types and primitive types / primitive arrays and strings. No access to Lua tables.
-* No assignments to Ravi primitive types in C code (this may be added as a feature later on)
+* Ability to call functions or allocate memory; this rule may be relaxed to allow calls to simple C standard library functions for maths
+* The interaction between Ravi and C is limited to userdata types, primitive types (`number` and `integer`), primitive arrays (`integer[]` and `number[]`) and strings. Access to Lua tables is not supported.
 
 ## Proposed syntax
 
-New keywords `C__decl`, `C__unsafe`, `C__new` will be added. 
+New keywords `C__decl`, `C__unsafe`, `C__new` have been added. 
 
-* `C__decl` allows C type declarations via a string argument. A restriction is imposed that the declared types contain no pointers or unions. All type declarations in a chunk of code are amalgamated in the generated code, hence duplicate declarations are not allowed.
+* `C__decl` allows C type declarations via a string argument. A restriction is imposed that the declared types contain no pointers or unions. All type declarations in a chunk of Ravi code are amalgamated in the generated code, hence duplicate declarations are not allowed.
 * `C__unsafe`  takes a list of symbols and a C code in string argument. The restriction is imposed that code may not make function calls or attempt to `return` or `goto`.
 * `C__new` allows a userdata type of given struct type to be created. A size argument is required; the value of `1` means a single element, and larger number means that an array of the type will be allocated.
 
@@ -70,20 +69,18 @@ C__unsafe(udata, narray) [[
 ```
 
 Each symbol argument to `C__unsafe` is made available in the C code.
-* Primitive integer or floating point values will have the types `lua_Integer` and `lua_Number` respectively.
-* Userdata or string types will be made available as `Ravi_StringOrUserData` structure.
-* `integer[]` and `number[]` arrays will be made available as `Ravi_IntegerArray` and `Ravi_NumberArray` respectively.
+* Primitive integer or floating point values have the types `lua_Integer` and `lua_Number` respectively.
+* Userdata or string types are made available as `Ravi_StringOrUserData` structure.
+* `integer[]` and `number[]` arrays are made available as `Ravi_IntegerArray` and `Ravi_NumberArray` respectively.
 
 Values assigned to the primitive types are reflected in Ravi code. The other supported types are reference types anyway, however making changes to Lua strings is not permitted (although this is not yet enforced).
 
-For `string`, full `userdata`, `integer[]` and `number[]` array types, a `len` attribute will be populated.
-The lightweight `userdata`, the `len` attribute will be set to 0.
+For `string`, full `userdata`, `integer[]` and `number[]` array types, a `len` attribute is populated.
+For lightweight `userdata`, the `len` attribute will be set to 0.
 
 ## Allocating userdata types
 
-The keyword `C__new` can be used to allocate a `userdata` type. A structure type name (must be previously declared using `C__decl`)  can be provided, along with array size. 
-
-
+The keyword `C__new` can be used to allocate a `userdata` type. A structure type name (previously declared using `C__decl`)  can be provided, along with array size. 
 
 ## Status
 
