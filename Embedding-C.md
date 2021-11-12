@@ -14,9 +14,9 @@ Following features will **not** be provided:
 
 New keywords `C__decl`, `C__unsafe`, `C__new` have been added. 
 
-* `C__decl` allows C type declarations via a string argument. A restriction is imposed that the declared types contain no pointers or unions. All type declarations in a chunk of Ravi code are amalgamated in the generated code, hence duplicate declarations are not allowed.
+* `C__decl` allows C type declarations via a string argument. A restriction is imposed that the declared types contain no pointers or unions. All type declarations in a chunk of Ravi code are amalgamated in the generated code, hence duplicate declarations are not allowed. Struct declarations can have a flexible array member.
 * `C__unsafe`  takes a list of symbols and a C code in string argument. The restriction is imposed that code may not make function calls or attempt to `return` or `goto`.
-* `C__new` allows a userdata type of given struct type to be created. A size argument is required; the value of `1` means a single element, and larger number means that an array of the type will be allocated.
+* `C__new` allows a userdata type of given struct type to be created. A size argument is required; when the type has a flexible array member, the size specifies the dimension of this array member, otherwise the size defines whether a single object will be created or an array.
 
 ```
 C__decl [[
